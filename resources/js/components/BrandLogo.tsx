@@ -11,7 +11,7 @@ export default function BrandLogo({
     size?: 'sm' | 'md';
     variant?: 'light' | 'dark';
 }) {
-    const imgHeight = size === 'sm' ? 'h-10' : 'h-12';
+    const imgHeight = size === 'sm' ? 'h-16' : 'h-[76px]';
     const wrapperClass =
         variant === 'dark'
             ? 'inline-flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-xl shadow-xs'
