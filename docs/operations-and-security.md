@@ -5,6 +5,7 @@ Because the local Windows PHP 8.5.5 `php.ini` does not enable `pdo_sqlite`, `sql
 ```powershell
 php -d extension=pdo_sqlite -d extension=sqlite3 -d extension=fileinfo artisan migrate --seed
 php -d extension=pdo_sqlite -d extension=sqlite3 -d extension=fileinfo vendor/bin/phpunit
+php -d extension=pdo_sqlite -d extension=sqlite3 -d extension=fileinfo -S 127.0.0.1:8000 -t public
 npm run typecheck
 npm run build
 ```
