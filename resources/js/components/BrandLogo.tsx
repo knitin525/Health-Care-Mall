@@ -9,33 +9,51 @@ export default function BrandLogo({
     subtitle?: string;
     size?: 'sm' | 'md';
 }) {
-    const iconBox = size === 'sm' ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-xl';
-    const svgSize = size === 'sm' ? 22 : 26;
+    const iconBox = size === 'sm' ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-2xl';
+    const svgSize = size === 'sm' ? 24 : 30;
     const textSize = size === 'sm' ? 'text-xl' : 'text-2xl';
 
     return (
         <Link href={href} className="inline-flex items-center gap-3 group focus:outline-none">
             <span
-                className={`${iconBox} bg-[#0F8B6D] group-hover:bg-[#0B6E56] transition-colors flex items-center justify-center shadow-xs shrink-0`}
+                className={`${iconBox} bg-gradient-to-br from-[#10B981] via-[#0F8B6D] to-[#065F46] group-hover:scale-[1.03] transition-transform flex items-center justify-center shadow-sm ring-1 ring-black/5 shrink-0`}
                 aria-hidden="true"
             >
-                <svg width={svgSize} height={svgSize} viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="white" strokeWidth="1.8" strokeOpacity="0.35" />
+                <svg width={svgSize} height={svgSize} viewBox="0 0 32 32" fill="none">
+                    {/* Protective Medical Shield + Leaf Contour */}
                     <path
-                        d="M12 7V17M7 12H17"
+                        d="M16 3.5L26 7.5V15.2C26 21.4 21.7 26.5 16 28.5C10.3 26.5 6 21.4 6 15.2V7.5L16 3.5Z"
+                        fill="white"
+                        fillOpacity="0.14"
                         stroke="white"
-                        strokeWidth="2.4"
+                        strokeWidth="1.6"
+                        strokeLinejoin="round"
+                    />
+                    {/* Medical Cross */}
+                    <path
+                        d="M16 9.5V21.5M10 15.5H22"
+                        stroke="white"
+                        strokeWidth="2.8"
                         strokeLinecap="round"
                     />
-                    <circle cx="17.5" cy="6.5" r="2" fill="#A7F3D0" />
+                    {/* Integrated ECG Pulse / Growth Accent */}
+                    <path
+                        d="M8.5 15.5H12.2L14 12.2L17.5 18.8L19.6 15.5H23.5"
+                        stroke="#A7F3D0"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                    {/* Digital Node Spark */}
+                    <circle cx="24.5" cy="7.5" r="2" fill="#A7F3D0" />
                 </svg>
             </span>
             <span className="leading-tight">
-                <span className={`${textSize} font-bold tracking-tight text-[#0D2B24] block`}>
+                <span className={`${textSize} font-extrabold tracking-tight text-[#0D2B24] block`}>
                     HealthCare<span className="text-[#0F8B6D]">Mall</span>
                 </span>
                 {subtitle && (
-                    <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#0F8B6D]">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0F8B6D]">
                         {subtitle}
                     </span>
                 )}
