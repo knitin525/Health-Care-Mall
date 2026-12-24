@@ -4,14 +4,18 @@ export default function BrandLogo({
     href = '/',
     subtitle,
     size = 'md',
+    variant = 'light',
 }: {
     href?: string;
     subtitle?: string;
     size?: 'sm' | 'md';
+    variant?: 'light' | 'dark';
 }) {
     const iconBox = size === 'sm' ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-2xl';
     const svgSize = size === 'sm' ? 24 : 30;
     const textSize = size === 'sm' ? 'text-xl' : 'text-2xl';
+    const mainTextColor = variant === 'dark' ? 'text-white' : 'text-[#0D2B24]';
+    const accentTextColor = variant === 'dark' ? 'text-[#34D399]' : 'text-[#0F8B6D]';
 
     return (
         <Link href={href} className="inline-flex items-center gap-3 group focus:outline-none">
@@ -49,11 +53,11 @@ export default function BrandLogo({
                 </svg>
             </span>
             <span className="leading-tight">
-                <span className={`${textSize} font-extrabold tracking-tight text-[#0D2B24] block`}>
-                    HealthCare<span className="text-[#0F8B6D]">Mall</span>
+                <span className={`${textSize} font-extrabold tracking-tight ${mainTextColor} block`}>
+                    HealthCare<span className={accentTextColor}>Mall</span>
                 </span>
                 {subtitle && (
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#0F8B6D]">
+                    <span className={`block text-[10px] font-bold uppercase tracking-wider ${accentTextColor}`}>
                         {subtitle}
                     </span>
                 )}

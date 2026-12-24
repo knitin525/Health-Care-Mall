@@ -97,46 +97,46 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
 
             <main className="flex-1">{children}</main>
 
-            <footer className="bg-white border-t border-slate-200 mt-16">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
-                    <div className="space-y-3">
-                        <BrandLogo href="/" size="sm" />
-                        <p className="text-xs text-slate-500 leading-relaxed max-w-xs">
-                            The digital operating system for Indian pharmaceutical businesses. Founded by Mr. Nishant Sharma.
+            <footer className="bg-[#0B231D] text-slate-200 mt-16 border-t border-emerald-950">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
+                    <div className="md:col-span-4 space-y-4">
+                        <BrandLogo href="/" variant="dark" />
+                        <p className="text-base text-slate-300 leading-relaxed max-w-sm">
+                            The digital operating system for Indian pharmaceutical businesses. Founded by Mr. Nishant Sharma to bring operational clarity and accessible healthcare knowledge.
                         </p>
                     </div>
-                    <div>
-                        <h4 className="font-semibold text-[#0D2B24] mb-3 text-xs uppercase tracking-wider">Platform</h4>
-                        <ul className="space-y-2 text-sm text-slate-600">
-                            <li><Link href="/solutions/pharma" className="hover:text-[#0F8B6D]">HCM Automation</Link></li>
-                            <li><Link href="/marketplace" className="hover:text-[#0F8B6D]">HCM Marketplace</Link></li>
-                            <li><Link href="/directory" className="hover:text-[#0F8B6D]">HCM Connect</Link></li>
-                            <li><Link href="/pricing" className="hover:text-[#0F8B6D]">Pricing</Link></li>
+                    <div className="md:col-span-3">
+                        <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Platform</h4>
+                        <ul className="space-y-3 text-base text-slate-300">
+                            <li><Link href="/solutions/pharma" className="hover:text-[#34D399] transition">HCM Automation</Link></li>
+                            <li><Link href="/marketplace" className="hover:text-[#34D399] transition">HCM Marketplace</Link></li>
+                            <li><Link href="/directory" className="hover:text-[#34D399] transition">HCM Connect</Link></li>
+                            <li><Link href="/pricing" className="hover:text-[#34D399] transition">Pricing</Link></li>
                         </ul>
                     </div>
-                    <div>
-                        <h4 className="font-semibold text-[#0D2B24] mb-3 text-xs uppercase tracking-wider">Resources</h4>
-                        <ul className="space-y-2 text-sm text-slate-600">
-                            <li><Link href="/resources" className="hover:text-[#0F8B6D]">All Articles</Link></li>
-                            <li><Link href="/resources?category=medicines" className="hover:text-[#0F8B6D]">Medicines</Link></li>
-                            <li><Link href="/resources?category=wellness" className="hover:text-[#0F8B6D]">Wellness</Link></li>
-                            <li><Link href="/about" className="hover:text-[#0F8B6D]">About Founder</Link></li>
+                    <div className="md:col-span-3">
+                        <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Resources</h4>
+                        <ul className="space-y-3 text-base text-slate-300">
+                            <li><Link href="/resources" className="hover:text-[#34D399] transition">All Articles</Link></li>
+                            <li><Link href="/resources?category=medicines" className="hover:text-[#34D399] transition">Medicines</Link></li>
+                            <li><Link href="/resources?category=wellness" className="hover:text-[#34D399] transition">Wellness</Link></li>
+                            <li><Link href="/about" className="hover:text-[#34D399] transition">About Founder</Link></li>
                         </ul>
                     </div>
-                    <div>
-                        <h4 className="font-semibold text-[#0D2B24] mb-3 text-xs uppercase tracking-wider">Trust &amp; Legal</h4>
-                        <ul className="space-y-2 text-sm text-slate-600">
-                            <li><Link href="/contact" className="hover:text-[#0F8B6D]">Contact &amp; Demo</Link></li>
-                            <li><Link href="/privacy" className="hover:text-[#0F8B6D]">Privacy &amp; DPDP Notice</Link></li>
-                            <li><Link href="/terms" className="hover:text-[#0F8B6D]">Terms &amp; Refund Policy</Link></li>
+                    <div className="md:col-span-2">
+                        <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Trust &amp; Legal</h4>
+                        <ul className="space-y-3 text-base text-slate-300">
+                            <li><Link href="/contact" className="hover:text-[#34D399] transition">Contact &amp; Demo</Link></li>
+                            <li><Link href="/privacy" className="hover:text-[#34D399] transition">Privacy &amp; DPDP</Link></li>
+                            <li><Link href="/terms" className="hover:text-[#34D399] transition">Terms &amp; Refunds</Link></li>
                         </ul>
                     </div>
                 </div>
-                <div className="border-t border-slate-200/80 bg-[#F7FAF9]">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-500">
-                        <p>&copy; {new Date().getFullYear()} HealthcareMall.in. All rights reserved.</p>
-                        <p className="max-w-2xl">
-                            <strong>Disclaimer:</strong> Educational resources are for awareness only and not medical advice. HCM Automation &amp; Connect do not process prescriptions or medicine sales.
+                <div className="border-t border-white/10 bg-[#071814]">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between gap-4 text-sm text-slate-300">
+                        <p className="font-medium">&copy; {new Date().getFullYear()} HealthcareMall.in. All rights reserved.</p>
+                        <p className="max-w-2xl text-slate-400">
+                            <strong className="text-slate-200">Disclaimer:</strong> Educational resources are for awareness only and not medical advice. HCM Automation &amp; Connect do not process prescriptions or medicine sales.
                         </p>
                     </div>
                 </div>
