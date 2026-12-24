@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Health Care Mall</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    HealthCare<span>Mall</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="contact.html" class="btn btn-primary">Subscribe</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <main class="section" style="background-color: var(--bg-secondary); min-height: 80vh;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--space-8);">
+                <!-- Contact Info -->
+                <div>
+                    <h1 style="margin-bottom: var(--space-2);">Get in Touch</h1>
+                    <p style="color: var(--text-secondary); margin-bottom: var(--space-5);">Have questions about medications or health tips? We're here to help you understand healthcare better.</p>
+                    
+                    <div style="margin-bottom: var(--space-4);">
+                        <h4 style="color: var(--primary); margin-bottom: var(--space-1);">Email Us</h4>
+                        <p style="margin: 0;">info@healthcaremall.com</p>
+                        <p style="margin: 0;">nishant@healthcaremall.com</p>
+                    </div>
+
+                    <div style="margin-bottom: var(--space-4);">
+                        <h4 style="color: var(--primary); margin-bottom: var(--space-1);">Office Location</h4>
+                        <p style="margin: 0;">Health Care Mall HQ</p>
+                        <p style="margin: 0;">Pharmaceutical Education Center, New Delhi, India</p>
+                    </div>
+
+                    <div>
+                        <h4 style="color: var(--primary); margin-bottom: var(--space-1);">Follow Us</h4>
+                        <div style="display: flex; gap: 12px; margin-top: 12px;">
+                            <div style="width: 40px; height: 40px; background: white; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--primary);">FB</div>
+                            <div style="width: 40px; height: 40px; background: white; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--primary);">TW</div>
+                            <div style="width: 40px; height: 40px; background: white; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--primary);">IN</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div style="background: white; padding: var(--space-5); border-radius: var(--radius-card); box-shadow: var(--shadow-card); border: 1px solid var(--border);">
+                    <form id="contact-form">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-3);">
+                            <div>
+                                <label style="display: block; font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">Full Name</label>
+                                <input type="text" placeholder="John Doe" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-input); outline: none;" required>
+                            </div>
+                            <div>
+                                <label style="display: block; font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">Email Address</label>
+                                <input type="email" placeholder="john@example.com" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-input); outline: none;" required>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: var(--space-3);">
+                            <label style="display: block; font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">Subject</label>
+                            <select style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-input); outline: none; background: white;">
+                                <option>General Inquiry</option>
+                                <option>Medicine Awareness</option>
+                                <option>Wellness Tips</option>
+                                <option>Partnership</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: var(--space-4);">
+                            <label style="display: block; font-size: 14px; color: var(--text-secondary); margin-bottom: 8px;">Your Message</label>
+                            <textarea placeholder="How can we help you?" style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-input); outline: none; min-height: 150px; resize: vertical;" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 16px;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="logo" style="color: var(--text-light); margin-bottom: var(--space-3);">HealthCare<span>Mall</span></h3>
+                    <p style="font-size: 14px; margin-bottom: var(--space-3);">Founded by Mr. Nishant Sharma, dedicated to making pharmaceutical knowledge accessible and understandable for everyone.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About Founder</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Medicines</a></li>
+                        <li><a href="#">Wellness</a></li>
+                        <li><a href="#">Health Tips</a></li>
+                        <li><a href="#">Pharma News</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Newsletter</h4>
+                    <p style="font-size: 14px; margin-bottom: var(--space-2);">Get the latest health updates delivered to your inbox.</p>
+                    <form style="display: flex; gap: 8px;">
+                        <input type="email" placeholder="Your email" style="padding: 10px; border-radius: 4px; border: none; flex: 1;">
+                        <button class="btn btn-primary" style="padding: 10px 16px;">Go</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-disclaimer">
+                <p>&copy; 2026 Health Care Mall. All Rights Reserved.</p>
+                <p style="margin-top: 8px;"><strong>Disclaimer:</strong> The information provided on this website is for educational purposes only and should not be considered as professional medical advice. Always consult with a qualified healthcare provider.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
