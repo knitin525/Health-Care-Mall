@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BarChart3, Calendar, ClipboardList, Contact, LayoutDashboard, LogOut, MapPin, ReceiptIndianRupee, Users } from 'lucide-react';
+import { BarChart3, Calendar, ClipboardList, Contact, LayoutDashboard, LogOut, MapPin, Package, ReceiptIndianRupee, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 interface TenantSharedProps {
@@ -24,6 +24,7 @@ export default function TenantLayout({ children }: { children: ReactNode }) {
         { label: 'Tour Plans', href: `${base}/tour-plans`, icon: Calendar, show: true },
         { label: 'Expenses', href: `${base}/expenses`, icon: ReceiptIndianRupee, show: true },
         { label: 'Contacts CRM', href: `${base}/contacts`, icon: Contact, show: true },
+        { label: 'Product Master', href: `${base}/products`, icon: Package, show: true },
         { label: 'Territories', href: `${base}/territories`, icon: MapPin, show: true },
         { label: 'Targets & Reports', href: `${base}/targets`, icon: BarChart3, show: ['owner', 'manager', 'finance', 'analyst'].includes(role) },
         { label: 'Team & Seats', href: `${base}/team`, icon: Users, show: ['owner', 'manager', 'analyst'].includes(role) },

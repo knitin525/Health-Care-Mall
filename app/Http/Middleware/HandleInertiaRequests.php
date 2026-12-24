@@ -30,6 +30,7 @@ class HandleInertiaRequests extends Middleware
                     'email' => $user->email,
                     'is_platform_admin' => $user->is_platform_admin,
                     'platform_role' => $user->platform_role,
+                    'mfa_enabled' => $user->mfa_enabled,
                 ] : null,
                 'memberships' => $user
                     ? $user->activeMemberships()->with('tenant:id,slug,legal_name,status')->get()->map(fn ($m) => [

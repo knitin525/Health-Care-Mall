@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import PublicLayout from '@/layouts/PublicLayout';
 
 interface Props {
@@ -15,6 +15,8 @@ interface Props {
 }
 
 export default function AccountIndex({ orders, entitlements, listings, privacyRequests }: Props) {
+    const { auth } = usePage<{ auth: { user: { mfa_enabled?: boolean } | null } }>().props;
+    const mfaEnabled = Boolean(auth.user?.mfa_enabled);
     const listingForm = useForm({
         company_name: '',
         category: 'pcd_franchise',
@@ -35,9 +37,20 @@ export default function AccountIndex({ orders, entitlements, listings, privacyRe
             <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-bold">My Account</h1>
-                    <Link href="/logout" method="post" as="button" className="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
-                        Sign Out
-                    </Link>
+                    <div className="flex items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={() => router.post(mfaEnabled ? '/account/mfa/disable' : '/account/mfa/enable')}
+                            className={`px-4 py-2 rounded-lg text-xs font-semibold ${
+                                mfaEnabled ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-[#123440] text-white'
+                            }`}
+                        >
+                            {mfaEnabled ? 'MFA Enabled (Disable)' : 'Enable Authenticator MFA'}
+                        </button>
+                        <Link href="/logout" method="post" as="button" className="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold">
+                            Sign Out
+                        </Link>
+                    </div>
                 </div>
 
                 {/* Downloads */}

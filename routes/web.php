@@ -54,8 +54,12 @@ Route::middleware(['auth', 'tenant.context'])
 
         Route::get('/expenses', [\App\Http\Controllers\Tenant\ExpenseController::class, 'index'])->name('tenant.expenses');
         Route::post('/expenses', [\App\Http\Controllers\Tenant\ExpenseController::class, 'store']);
+        Route::get('/expenses/files/{fileId}', [\App\Http\Controllers\Tenant\ExpenseController::class, 'downloadReceipt'])->name('tenant.expenses.file');
         Route::post('/expenses/{id}/approve', [\App\Http\Controllers\Tenant\ExpenseController::class, 'approve']);
         Route::post('/expenses/{id}/settle', [\App\Http\Controllers\Tenant\ExpenseController::class, 'settle']);
+
+        Route::get('/products', [\App\Http\Controllers\Tenant\ProductMasterController::class, 'index'])->name('tenant.products');
+        Route::post('/products', [\App\Http\Controllers\Tenant\ProductMasterController::class, 'store']);
 
         Route::get('/targets', [\App\Http\Controllers\Tenant\TargetReportController::class, 'targets'])->name('tenant.targets');
         Route::post('/targets', [\App\Http\Controllers\Tenant\TargetReportController::class, 'storeTarget']);
@@ -80,15 +84,22 @@ Route::get('/resources', [\App\Http\Controllers\Content\ResourceController::clas
 Route::get('/resources/{slug}', [\App\Http\Controllers\Content\ResourceController::class, 'show'])->name('resources.show');
 Route::get('/sitemap.xml', [\App\Http\Controllers\Content\ResourceController::class, 'sitemap'])->name('sitemap');
 
-// Authenticated Buyer / Applicant Account
-Route::middleware('auth')->prefix('/account')->group(function () {
+// Authenticated Buyer / Applicant Account & MFA
+Route::middleware('auth')->group(function () {
+    Route::get('/mfa/challenge', [\App\Http\Controllers\Auth\MfaController::class, 'showChallenge'])->name('mfa.challenge');
+    Route::post('/mfa/challenge', [\App\Http\Controllers\Auth\MfaController::class, 'verifyChallenge'])->middleware('throttle:10,1');
+});
+
+Route::middleware(['auth', 'mfa.verified'])->prefix('/account')->group(function () {
     Route::get('/', [\App\Http\Controllers\AccountController::class, 'index'])->name('account.index');
+    Route::post('/mfa/enable', [\App\Http\Controllers\Auth\MfaController::class, 'enable'])->name('account.mfa.enable');
+    Route::post('/mfa/disable', [\App\Http\Controllers\Auth\MfaController::class, 'disable'])->name('account.mfa.disable');
     Route::post('/listings', [\App\Http\Controllers\Directory\DirectoryController::class, 'apply'])->name('account.listings.apply');
     Route::post('/privacy-requests', [\App\Http\Controllers\AccountController::class, 'storePrivacyRequest'])->name('account.privacy.store');
 });
 
 // Platform Admin
-Route::middleware(['auth', 'platform.admin'])->prefix('/admin')->group(function () {
+Route::middleware(['auth', 'mfa.verified', 'platform.admin'])->prefix('/admin')->group(function () {
     Route::get('/', [\App\Http\Controllers\Admin\AdminController::class, 'index'])->name('admin.dashboard');
     Route::post('/listings/{id}/review', [\App\Http\Controllers\Admin\AdminController::class, 'reviewListing'])->name('admin.listings.review');
     Route::post('/posts/{id}/publish', [\App\Http\Controllers\Admin\AdminController::class, 'publishPost'])->name('admin.posts.publish');

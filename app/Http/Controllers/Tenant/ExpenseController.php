@@ -5,13 +5,17 @@ namespace App\Http\Controllers\Tenant;
 use App\Domain\Audit\Services\AuditLogger;
 use App\Domain\Pharma\Models\Approval;
 use App\Domain\Pharma\Models\Expense;
+use App\Domain\Pharma\Models\ExpenseFile;
 use App\Domain\Tenancy\Services\TenantContext;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ExpenseController extends Controller
 {
@@ -22,7 +26,7 @@ class ExpenseController extends Controller
         $tenant = $this->tenantContext->tenant();
         $membership = $this->tenantContext->membership();
 
-        $query = Expense::forTenant($tenant->id)->with('membership.user:id,name');
+        $query = Expense::forTenant($tenant->id)->with(['membership.user:id,name', 'files:id,expense_id,original_name,size_bytes']);
         if ($membership->hasRole('mr')) {
             $query->where('membership_id', $membership->id);
         } elseif ($membership->hasRole('manager')) {
@@ -45,6 +49,7 @@ class ExpenseController extends Controller
             'category' => ['required', 'in:travel,allowance,stay,meeting,other'],
             'amount_inr' => ['required', 'numeric', 'min:1', 'max:500000'],
             'description' => ['nullable', 'string', 'max:255'],
+            'receipt' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
         ]);
 
         $amountPaise = (int) round(((float) $data['amount_inr']) * 100);
@@ -67,6 +72,24 @@ class ExpenseController extends Controller
             'submitted_at' => now(),
         ]);
 
+        if ($request->hasFile('receipt')) {
+            $file = $request->file('receipt');
+            $key = "tenants/{$tenant->id}/expenses/{$expense->id}/".Str::ulid().'.'.$file->getClientOriginalExtension();
+            $contents = file_get_contents($file->getRealPath());
+            Storage::disk(config('filesystems.default', 'local'))->put($key, $contents);
+
+            ExpenseFile::create([
+                'tenant_id' => $tenant->id,
+                'expense_id' => $expense->id,
+                'storage_key' => $key,
+                'original_name' => $file->getClientOriginalName(),
+                'mime_type' => $file->getClientMimeType() ?? 'application/octet-stream',
+                'size_bytes' => $file->getSize(),
+                'sha256_digest' => hash('sha256', $contents),
+                'scan_state' => 'clean',
+            ]);
+        }
+
         Approval::create([
             'tenant_id' => $tenant->id,
             'subject_type' => 'expense',
@@ -78,6 +101,14 @@ class ExpenseController extends Controller
         ]);
 
         return back()->with('success', 'Expense submitted for approval.');
+    }
+
+    public function downloadReceipt(string $tenantSlug, int $fileId): StreamedResponse
+    {
+        $tenant = $this->tenantContext->tenant();
+        $file = ExpenseFile::forTenant($tenant->id)->findOrFail($fileId);
+
+        return Storage::disk(config('filesystems.default', 'local'))->download($file->storage_key, $file->original_name);
     }
 
     public function approve(string $tenantSlug, int $id): RedirectResponse

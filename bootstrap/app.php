@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Middleware\EnsureMfaVerified;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\LegacyRedirectMiddleware;
 use App\Http\Middleware\ResolveTenantContext;
+use App\Http\Middleware\SecurityHeadersMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -18,12 +20,14 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
+            SecurityHeadersMiddleware::class,
             HandleInertiaRequests::class,
         ]);
 
         $middleware->alias([
             'tenant.context' => ResolveTenantContext::class,
             'platform.admin' => EnsurePlatformAdmin::class,
+            'mfa.verified' => EnsureMfaVerified::class,
         ]);
 
         $middleware->validateCsrfTokens(except: [

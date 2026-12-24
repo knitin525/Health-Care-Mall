@@ -6,6 +6,7 @@ use App\Domain\Tenancy\Models\Concerns\BelongsToTenant;
 use App\Domain\Tenancy\Models\Membership;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Expense extends Model
 {
@@ -43,6 +44,11 @@ class Expense extends Model
     public function membership(): BelongsTo
     {
         return $this->belongsTo(Membership::class);
+    }
+
+    public function files(): HasMany
+    {
+        return $this->hasMany(ExpenseFile::class);
     }
 
     public static function computeDuplicateHash(int $tenantId, int $membershipId, string $date, string $category, int $amountPaise): string
