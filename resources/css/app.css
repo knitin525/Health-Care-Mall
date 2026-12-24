@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.tsx';
+@source '../js/**/*.ts';
+
+@theme {
+    --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-navy: #123440;
+    --color-navy-light: #1c4c5d;
+    --color-teal: #087E83;
+    --color-teal-dark: #066367;
+    --color-teal-light: #e6f4f4;
+    --color-canvas: #F4F8FA;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-canvas);
+        color: var(--color-navy);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-teal);
+        outline-offset: 2px;
+    }
+}
