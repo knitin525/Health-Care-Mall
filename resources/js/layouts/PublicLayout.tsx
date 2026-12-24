@@ -27,10 +27,10 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
     return (
         <div className="min-h-screen flex flex-col bg-[#F7FAF9] text-[#0D2B24]">
             <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-22 flex items-center justify-between gap-6">
                     <BrandLogo href="/" />
 
-                    <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+                    <nav className="hidden md:flex items-center gap-8 text-[17px] font-semibold text-slate-700">
                         <Link href="/solutions/pharma" className="hover:text-[#0F8B6D] transition">Solutions</Link>
                         <Link href="/marketplace" className="hover:text-[#0F8B6D] transition">Marketplace</Link>
                         <Link href="/directory" className="hover:text-[#0F8B6D] transition">Directory</Link>
@@ -39,16 +39,16 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                         <Link href="/about" className="hover:text-[#0F8B6D] transition">About</Link>
                     </nav>
 
-                    <div className="hidden md:flex items-center gap-3">
+                    <div className="hidden md:flex items-center gap-4">
                         <Link
                             href={appHref}
-                            className="px-3.5 py-2 text-sm font-semibold text-[#0D2B24] hover:text-[#0F8B6D] transition"
+                            className="px-4 py-2.5 text-base font-semibold text-[#0D2B24] hover:text-[#0F8B6D] transition"
                         >
                             {auth.user ? 'Workspace' : 'Sign In'}
                         </Link>
                         <Link
                             href="/contact"
-                            className="px-4 py-2 rounded-lg bg-[#0F8B6D] hover:bg-[#0B6E56] text-white text-sm font-semibold shadow-xs transition"
+                            className="px-5 py-3 rounded-xl bg-[#0F8B6D] hover:bg-[#0B6E56] text-white text-base font-semibold shadow-xs transition"
                         >
                             Get Started
                         </Link>

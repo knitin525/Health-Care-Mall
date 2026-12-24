@@ -69,13 +69,13 @@ export default function TenantLayout({ children }: { children: ReactNode }) {
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition ${
+                                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-base font-medium transition ${
                                         active
                                             ? 'bg-[#E8F6F2] text-[#0F8B6D] font-semibold'
                                             : 'text-slate-600 hover:bg-slate-50 hover:text-[#0D2B24]'
                                     }`}
                                 >
-                                    <item.icon className={`w-4 h-4 ${active ? 'text-[#0F8B6D]' : 'text-slate-400'}`} />
+                                    <item.icon className={`w-5 h-5 ${active ? 'text-[#0F8B6D]' : 'text-slate-400'}`} />
                                     {item.label}
                                 </Link>
                             );
@@ -97,8 +97,8 @@ export default function TenantLayout({ children }: { children: ReactNode }) {
 
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Top Header Bar */}
-                <header className="h-14 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between">
-                    <div className="text-xs font-medium text-slate-500">
+                <header className="h-18 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between">
+                    <div className="text-sm font-medium text-slate-500">
                         {currentTenant.legal_name} · <span className="text-[#0F8B6D] font-semibold capitalize">{currentTenant.status}</span>
                     </div>
                     <div className="flex items-center gap-4 text-xs">
