@@ -7,24 +7,23 @@
 
 @theme {
     --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
-    --color-navy: #123440;
-    --color-navy-light: #1c4c5d;
-    --color-teal: #087E83;
-    --color-teal-dark: #066367;
-    --color-teal-light: #e6f4f4;
-    --color-canvas: #F4F8FA;
+    --color-brand: #0F8B6D;
+    --color-brand-dark: #0B6E56;
+    --color-brand-soft: #E8F6F2;
+    --color-ink: #0D2B24;
+    --color-canvas: #F7FAF9;
 }
 
 @layer base {
     body {
         background-color: var(--color-canvas);
-        color: var(--color-navy);
+        color: var(--color-ink);
         font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-teal);
+        outline: 2px solid var(--color-brand);
         outline-offset: 2px;
     }
 }

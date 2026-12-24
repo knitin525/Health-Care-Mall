@@ -20,8 +20,15 @@ class PublicController extends Controller
             ->limit(3)
             ->get(['posts.id', 'posts.slug', 'posts.title', 'posts.excerpt', 'posts.read_minutes', 'posts.published_at', 'categories.name as category_name']);
 
+        $featuredProducts = DB::table('products')
+            ->where('status', 'published')
+            ->orderBy('title')
+            ->limit(4)
+            ->get(['id', 'slug', 'category', 'title', 'summary', 'price_paise', 'license_name', 'version_label']);
+
         return Inertia::render('Public/Home', [
             'featuredPosts' => $featuredPosts,
+            'featuredProducts' => $featuredProducts,
         ]);
     }
 
