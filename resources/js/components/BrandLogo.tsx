@@ -12,15 +12,12 @@ export default function BrandLogo({
     variant?: 'light' | 'dark';
 }) {
     const imgHeight = size === 'sm' ? 'h-[51px]' : 'h-[61px]';
-    const wrapperClass =
-        variant === 'dark'
-            ? 'inline-flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-xl shadow-xs'
-            : 'inline-flex items-center gap-2.5';
+    const src = variant === 'dark' ? '/images/logo-footer.png' : '/images/logo.png';
 
     return (
-        <Link href={href} className={`${wrapperClass} group focus:outline-none`}>
+        <Link href={href} className="inline-flex items-center gap-2.5 group focus:outline-none">
             <img
-                src="/images/logo.png"
+                src={src}
                 alt="HealthCareMall"
                 className={`${imgHeight} w-auto object-contain group-hover:opacity-95 transition-opacity`}
             />
