@@ -1,5 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { ArrowRight, Building2, CheckCircle2, ClipboardCheck, FileSpreadsheet, Search, ShieldCheck, Store } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, CheckCircle2, ClipboardCheck, FileSpreadsheet, Search, ShieldCheck, ShoppingBag, Sparkles, Store } from 'lucide-react';
 import { useState } from 'react';
 import PublicLayout from '@/layouts/PublicLayout';
 
@@ -151,22 +151,43 @@ export default function Home({
                             icon: FileSpreadsheet,
                             title: 'HCM Automation',
                             desc: 'Tour plans, mobile-first Daily Call Reports (DCR), duplicate-guarded expenses & territory attainment.',
-                            meta: 'SAAS WORKSPACE',
+                            meta: 'SAAS SUBSCRIPTIONS',
                             href: '/solutions/pharma',
                         },
                         {
                             icon: Store,
                             title: 'HCM Marketplace',
                             desc: 'Original, rights-cleared pharma visual-aid layouts, DCR spreadsheet kits & MR onboarding decks.',
-                            meta: 'DIGITAL ASSETS',
+                            meta: 'DIGITAL PRODUCTS',
                             href: '/marketplace',
                         },
                         {
                             icon: Building2,
                             title: 'HCM Connect',
                             desc: 'Searchable B2B directory for PCD franchise firms, third-party manufacturers & distributors.',
-                            meta: 'VERIFIED DIRECTORY',
+                            meta: 'B2B MEMBERSHIPS',
                             href: '/directory',
+                        },
+                        {
+                            icon: Sparkles,
+                            title: 'HCM Affiliate',
+                            desc: 'Curated wellness & device discovery with transparent merchant disclosures and external checkout.',
+                            meta: 'PARTNER COMMISSIONS',
+                            href: '/health-store',
+                        },
+                        {
+                            icon: ShoppingBag,
+                            title: 'HCM Own Brands',
+                            desc: 'Compliance-cleared wellness & personal-care SKUs with FEFO batch tracking and recall controls.',
+                            meta: 'PRODUCT SALES MARGIN',
+                            href: '/our-brands',
+                        },
+                        {
+                            icon: BookOpen,
+                            title: 'HCM Resources',
+                            desc: 'Reviewed pharmaceutical awareness, medicine education & B2B operational guides.',
+                            meta: 'CONTENT & LEADS',
+                            href: '/resources',
                         },
                     ].map((item) => (
                         <Link

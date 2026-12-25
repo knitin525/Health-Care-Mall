@@ -30,13 +30,14 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-6">
                     <BrandLogo href="/" />
 
-                    <nav className="hidden md:flex items-center gap-8 text-[17px] font-semibold text-slate-700">
+                    <nav className="hidden md:flex items-center gap-6 text-[16px] font-semibold text-slate-700">
+                        <Link href="/health-store" className="hover:text-[#0F8B6D] transition">Health Store</Link>
+                        <Link href="/our-brands" className="hover:text-[#0F8B6D] transition">Our Brands</Link>
                         <Link href="/solutions/pharma" className="hover:text-[#0F8B6D] transition">Solutions</Link>
-                        <Link href="/marketplace" className="hover:text-[#0F8B6D] transition">Marketplace</Link>
+                        <Link href="/marketplace" className="hover:text-[#0F8B6D] transition">Digital</Link>
                         <Link href="/directory" className="hover:text-[#0F8B6D] transition">Directory</Link>
                         <Link href="/resources" className="hover:text-[#0F8B6D] transition">Resources</Link>
                         <Link href="/pricing" className="hover:text-[#0F8B6D] transition">Pricing</Link>
-                        <Link href="/about" className="hover:text-[#0F8B6D] transition">About</Link>
                     </nav>
 
                     <div className="hidden md:flex items-center gap-4">

@@ -79,6 +79,15 @@ Route::get('/directory', [\App\Http\Controllers\Directory\DirectoryController::c
 Route::get('/companies/{slug}', [\App\Http\Controllers\Directory\DirectoryController::class, 'show'])->name('directory.show');
 Route::post('/companies/{slug}/enquiries', [\App\Http\Controllers\Directory\DirectoryController::class, 'sendEnquiry'])->middleware('throttle:5,1')->name('directory.enquiry');
 
+// V2 HCM Affiliate (Health Store) & HCM Own Brands (Shop)
+Route::get('/health-store', [\App\Http\Controllers\Affiliate\HealthStoreController::class, 'index'])->name('health_store.index');
+Route::get('/offers/{slug}', [\App\Http\Controllers\Affiliate\HealthStoreController::class, 'show'])->name('health_store.show');
+Route::get('/go/offer/{slug}', [\App\Http\Controllers\Affiliate\HealthStoreController::class, 'outboundRedirect'])->name('health_store.redirect');
+
+Route::get('/our-brands', [\App\Http\Controllers\Fulfilment\OwnBrandsController::class, 'index'])->name('our_brands.index');
+Route::get('/shop/{slug}', [\App\Http\Controllers\Fulfilment\OwnBrandsController::class, 'show'])->name('our_brands.show');
+Route::post('/shop/{slug}/order', [\App\Http\Controllers\Fulfilment\OwnBrandsController::class, 'placeOrder'])->middleware('auth')->name('our_brands.order');
+
 // HCM Resources CMS & Sitemap
 Route::get('/resources', [\App\Http\Controllers\Content\ResourceController::class, 'index'])->name('resources.index');
 Route::get('/resources/{slug}', [\App\Http\Controllers\Content\ResourceController::class, 'show'])->name('resources.show');

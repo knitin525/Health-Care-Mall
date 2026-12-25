@@ -16,6 +16,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // 0. V2 Feature Flags (disabled/sandbox by default until owner clearance)
+        \App\Domain\Support\FeatureFlag::set('affiliate_channel', false, 'HCM Affiliate Health Store channel');
+        \App\Domain\Support\FeatureFlag::set('own_brands_checkout', false, 'HCM Own Brands physical checkout');
+
         // 1. Seed illustrative SaaS Plans
         $starter = Plan::updateOrCreate(
             ['code' => 'automation-starter-monthly'],
