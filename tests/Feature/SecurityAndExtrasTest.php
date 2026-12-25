@@ -109,4 +109,14 @@ class SecurityAndExtrasTest extends TestCase
         $this->actingAs($ownerA)->getJson('/api/v1/tenants/chandigarh-pharma/contacts')->assertOk();
         $this->actingAs($ownerB)->getJson('/api/v1/tenants/chandigarh-pharma/contacts')->assertForbidden();
     }
+
+    public function test_non_admin_login_ignores_stale_intended_admin_url(): void
+    {
+        $this->get('/admin')->assertRedirect('/login');
+
+        $this->post('/login', [
+            'email' => 'owner@chandigarhpharma.demo',
+            'password' => 'DemoPass#2026',
+        ])->assertRedirect('/app/chandigarh-pharma');
+    }
 }

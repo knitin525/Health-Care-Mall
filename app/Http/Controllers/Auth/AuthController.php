@@ -48,6 +48,12 @@ class AuthController extends Controller
             return redirect()->intended('/admin');
         }
 
+        // Prevent non-admin users from being bounced to a stale intended /admin URL (403)
+        $intended = (string) $request->session()->get('url.intended', '');
+        if ($intended !== '' && str_contains(parse_url($intended, PHP_URL_PATH) ?: '', '/admin')) {
+            $request->session()->forget('url.intended');
+        }
+
         $firstMembership = $user->activeMemberships()->with('tenant')->first();
         if ($firstMembership && $firstMembership->tenant->status !== 'suspended') {
             return redirect()->intended('/app/'.$firstMembership->tenant->slug);
