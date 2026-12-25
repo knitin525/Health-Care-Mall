@@ -16,9 +16,39 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 0. V2 Feature Flags (disabled/sandbox by default until owner clearance)
-        \App\Domain\Support\FeatureFlag::set('affiliate_channel', false, 'HCM Affiliate Health Store channel');
+        // 0. V2 Feature Flags (affiliate_channel enabled for demo catalog preview; own_brands_checkout disabled until clearance)
+        \App\Domain\Support\FeatureFlag::set('affiliate_channel', true, 'HCM Affiliate Health Store channel');
         \App\Domain\Support\FeatureFlag::set('own_brands_checkout', false, 'HCM Own Brands physical checkout');
+
+        // 0b. Seed Demo Amazon India Affiliate Provider & 8 Curated OTC/Wellness Offers (Synthetic Demo Links)
+        $amazonProvider = \App\Domain\Affiliate\Models\AffiliateProvider::updateOrCreate(
+            ['code' => 'amazon_in'],
+            [
+                'name' => 'Amazon India',
+                'allowed_domain' => 'amazon.in',
+                'tracking_id' => 'hcm-demo-21',
+                'disclosure_text' => 'As an Amazon Associate I earn from qualifying purchases.',
+                'is_enabled' => true,
+                'approved_at' => now(),
+            ]
+        );
+
+        $otcDemoOffers = [
+            ['slug' => 'daily-multivitamin-complex-demo', 'external_asin_or_id' => 'DEMO-VIT-01', 'category' => 'Vitamins', 'title' => 'Daily Multivitamin & Mineral Complex (Demo)', 'editorial_summary' => 'Balanced daily micronutrients guide — check FSSAI label, RDA values, and merchant price on Amazon India.', 'special_url' => 'https://www.amazon.in/s?k=multivitamin+tablets'],
+            ['slug' => 'omega-3-fish-oil-softgels-demo', 'external_asin_or_id' => 'DEMO-SUP-01', 'category' => 'Supplements', 'title' => 'Omega-3 EPA/DHA Softgel Capsules (Demo)', 'editorial_summary' => 'Guide to comparing EPA/DHA ratios, heavy-metal testing, and capsule storage on Amazon India.', 'special_url' => 'https://www.amazon.in/s?k=omega+3+fish+oil'],
+            ['slug' => 'vitamin-d3-cholecalciferol-demo', 'external_asin_or_id' => 'DEMO-VIT-02', 'category' => 'Vitamins', 'title' => 'Vitamin D3 600 IU Daily Supplement (Demo)', 'editorial_summary' => 'Educational overview of daily Vitamin D3 maintenance supplements and label verification.', 'special_url' => 'https://www.amazon.in/s?k=vitamin+d3+supplement'],
+            ['slug' => 'digital-infrared-thermometer-demo', 'external_asin_or_id' => 'DEMO-DEV-01', 'category' => 'Devices & OTC', 'title' => 'Digital Clinical Thermometer (Demo)', 'editorial_summary' => 'Buying criteria for home digital thermometers: response time, fever alert, and probe hygiene.', 'special_url' => 'https://www.amazon.in/s?k=digital+thermometer'],
+            ['slug' => 'gentle-hydrating-cleanser-demo', 'external_asin_or_id' => 'DEMO-SKN-01', 'category' => 'Skin Health', 'title' => 'pH-Balanced Gentle Skin Cleanser (Demo)', 'editorial_summary' => 'Fragrance-free daily cleansing guide for sensitive skin types — check full ingredient list at merchant.', 'special_url' => 'https://www.amazon.in/s?k=gentle+skin+cleanser'],
+            ['slug' => 'antiseptic-first-aid-kit-demo', 'external_asin_or_id' => 'DEMO-PER-01', 'category' => 'Personal Care', 'title' => 'Home First-Aid & Antiseptic Care Kit (Demo)', 'editorial_summary' => 'Essential home first-aid checklist: sterile gauze, antiseptic solution, and adhesive bandages.', 'special_url' => 'https://www.amazon.in/s?k=first+aid+kit'],
+            ['slug' => 'baby-gentle-wipes-lotion-demo', 'external_asin_or_id' => 'DEMO-BAB-01', 'category' => 'Baby & Care', 'title' => 'Fragrance-Free Baby Care Wipes (Demo)', 'editorial_summary' => 'Guide to selecting alcohol-free, dermatologically tested baby wipes and gentle moisturizers.', 'special_url' => 'https://www.amazon.in/s?k=baby+wipes+alcohol+free'],
+            ['slug' => 'fingertip-pulse-oximeter-demo', 'external_asin_or_id' => 'DEMO-DEV-02', 'category' => 'Devices & OTC', 'title' => 'Fingertip Pulse Oximeter Monitor (Demo)', 'editorial_summary' => 'Home monitoring device selection guide: SpO2 accuracy, display readability, and battery life.', 'special_url' => 'https://www.amazon.in/s?k=pulse+oximeter'],
+        ];
+        foreach ($otcDemoOffers as $o) {
+            \App\Domain\Affiliate\Models\AffiliateOffer::updateOrCreate(
+                ['slug' => $o['slug']],
+                array_merge($o, ['provider_id' => $amazonProvider->id, 'status' => 'approved', 'last_checked_at' => now()])
+            );
+        }
 
         // 1. Seed illustrative SaaS Plans
         $starter = Plan::updateOrCreate(

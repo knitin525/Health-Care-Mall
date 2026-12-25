@@ -26,6 +26,9 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
 
     return (
         <div className="min-h-screen flex flex-col bg-[#F7FAF9] text-[#0D2B24]">
+            <div className="bg-[#0B4F3E] text-emerald-50 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+                HealthcareMall.in · Curated OTC &amp; Wellness Discovery, B2B Pharma Software &amp; Digital Templates
+            </div>
             <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-6">
                     <BrandLogo href="/" />

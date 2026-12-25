@@ -26,9 +26,19 @@ class PublicController extends Controller
             ->limit(4)
             ->get(['id', 'slug', 'category', 'title', 'summary', 'price_paise', 'license_name', 'version_label']);
 
+        $featuredOffers = \App\Domain\Support\FeatureFlag::enabled('affiliate_channel')
+            ? \App\Domain\Affiliate\Models\AffiliateOffer::with('provider:id,name,disclosure_text,is_enabled')
+                ->where('status', 'approved')
+                ->whereHas('provider', fn ($q) => $q->where('is_enabled', true))
+                ->orderBy('id')
+                ->limit(8)
+                ->get()
+            : collect();
+
         return Inertia::render('Public/Home', [
             'featuredPosts' => $featuredPosts,
             'featuredProducts' => $featuredProducts,
+            'featuredOffers' => $featuredOffers,
         ]);
     }
 

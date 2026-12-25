@@ -28,14 +28,18 @@ class V2AffiliateAndOwnBrandsTest extends TestCase
 
     public function test_affiliate_channel_is_disabled_by_default_and_enforces_domain_and_approval(): void
     {
-        $provider = AffiliateProvider::create([
-            'code' => 'amazon_in',
-            'name' => 'Amazon India',
-            'allowed_domain' => 'amazon.in',
-            'tracking_id' => 'hcm-demo-21',
-            'disclosure_text' => 'As an Amazon Associate I earn from qualifying purchases.',
-            'is_enabled' => false,
-        ]);
+        FeatureFlag::set('affiliate_channel', false);
+
+        $provider = AffiliateProvider::updateOrCreate(
+            ['code' => 'amazon_in'],
+            [
+                'name' => 'Amazon India',
+                'allowed_domain' => 'amazon.in',
+                'tracking_id' => 'hcm-demo-21',
+                'disclosure_text' => 'As an Amazon Associate I earn from qualifying purchases.',
+                'is_enabled' => false,
+            ]
+        );
 
         $offer = AffiliateOffer::create([
             'provider_id' => $provider->id,

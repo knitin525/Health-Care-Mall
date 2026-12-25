@@ -17,21 +17,27 @@ class HealthStoreController extends Controller
     {
         $enabled = FeatureFlag::enabled('affiliate_channel');
         $category = trim((string) $request->query('category', ''));
+        $q = trim((string) $request->query('q', ''));
 
         $offers = $enabled
             ? AffiliateOffer::with('provider:id,name,allowed_domain,disclosure_text,is_enabled')
                 ->where('status', 'approved')
-                ->whereHas('provider', fn ($q) => $q->where('is_enabled', true))
-                ->when($category !== '', fn ($q) => $q->where('category', $category))
-                ->orderBy('title')
+                ->whereHas('provider', fn ($query) => $query->where('is_enabled', true))
+                ->when($category !== '', fn ($query) => $query->where('category', $category))
+                ->when($q !== '', fn ($query) => $query->where('title', 'like', "%{$q}%"))
+                ->orderBy('id')
                 ->get()
+            : collect();
+
+        $allCategories = $enabled
+            ? AffiliateOffer::where('status', 'approved')->distinct()->pluck('category')
             : collect();
 
         return Inertia::render('Public/HealthStore', [
             'channelEnabled' => $enabled,
             'offers' => $offers,
-            'categories' => $enabled ? $offers->pluck('category')->unique()->values() : [],
-            'filters' => ['category' => $category],
+            'categories' => $allCategories,
+            'filters' => ['category' => $category, 'q' => $q],
         ]);
     }
 
