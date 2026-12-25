@@ -180,7 +180,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                     </div>
 
                     <div className="lg:col-span-3">
-                        <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-widest">Ecosystem</h4>
+                        <h4 className="font-display font-bold text-white mb-4 text-lg tracking-wide">Ecosystem</h4>
                         <ul className="space-y-3 text-sm sm:text-base text-slate-300">
                             <li><Link href="/health-store" className="hover:text-[#34D399] transition">Health Store (Affiliate)</Link></li>
                             <li><Link href="/our-brands" className="hover:text-[#34D399] transition">HCM Own Brands</Link></li>
@@ -191,7 +191,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                     </div>
 
                     <div className="lg:col-span-2">
-                        <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-widest">Company</h4>
+                        <h4 className="font-display font-bold text-white mb-4 text-lg tracking-wide">Company</h4>
                         <ul className="space-y-3 text-sm sm:text-base text-slate-300">
                             <li><Link href="/about" className="hover:text-[#34D399] transition">About Founder</Link></li>
                             <li><Link href="/resources" className="hover:text-[#34D399] transition">HCM Resources</Link></li>
@@ -201,7 +201,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                     </div>
 
                     <div className="lg:col-span-3 space-y-4">
-                        <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-widest">Trust &amp; Governance</h4>
+                        <h4 className="font-display font-bold text-white mb-4 text-lg tracking-wide">Trust &amp; Governance</h4>
                         <ul className="space-y-3 text-sm sm:text-base text-slate-300">
                             <li><Link href="/privacy" className="hover:text-[#34D399] transition">Privacy &amp; DPDP Notice</Link></li>
                             <li><Link href="/terms" className="hover:text-[#34D399] transition">Terms &amp; Refund Policy</Link></li>
