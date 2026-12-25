@@ -107,9 +107,27 @@ Route::middleware(['auth', 'mfa.verified'])->prefix('/account')->group(function 
     Route::post('/privacy-requests', [\App\Http\Controllers\AccountController::class, 'storePrivacyRequest'])->name('account.privacy.store');
 });
 
-// Platform Admin
+// Platform Admin (Unified V2 Control Centre)
 Route::middleware(['auth', 'mfa.verified', 'platform.admin'])->prefix('/admin')->group(function () {
     Route::get('/', [\App\Http\Controllers\Admin\AdminController::class, 'index'])->name('admin.dashboard');
+    Route::post('/feature-flags/{id}/toggle', [\App\Http\Controllers\Admin\AdminController::class, 'toggleFeatureFlag']);
+
+    Route::post('/digital-products', [\App\Http\Controllers\Admin\AdminController::class, 'storeDigitalProduct']);
+    Route::post('/digital-products/{id}/archive', [\App\Http\Controllers\Admin\AdminController::class, 'archiveDigitalProduct']);
+
+    Route::post('/affiliate/providers', [\App\Http\Controllers\Admin\AdminController::class, 'storeAffiliateProvider']);
+    Route::post('/affiliate/providers/{id}/toggle', [\App\Http\Controllers\Admin\AdminController::class, 'toggleAffiliateProvider']);
+    Route::post('/affiliate/offers', [\App\Http\Controllers\Admin\AdminController::class, 'storeAffiliateOffer']);
+    Route::post('/affiliate/reports/import', [\App\Http\Controllers\Admin\AdminController::class, 'importAffiliateReport']);
+
+    Route::post('/own-brands/skus', [\App\Http\Controllers\Admin\AdminController::class, 'storePhysicalSku']);
+    Route::post('/own-brands/skus/{id}/review', [\App\Http\Controllers\Admin\AdminController::class, 'reviewPhysicalSku']);
+    Route::post('/own-brands/lots', [\App\Http\Controllers\Admin\AdminController::class, 'intakeInventoryLot']);
+    Route::post('/own-brands/lots/{id}/release', [\App\Http\Controllers\Admin\AdminController::class, 'releaseInventoryLot']);
+    Route::post('/own-brands/lots/{lotId}/recall', [\App\Http\Controllers\Admin\AdminController::class, 'triggerRecall']);
+    Route::post('/own-brands/returns/{id}/review', [\App\Http\Controllers\Admin\AdminController::class, 'reviewPhysicalReturn']);
+    Route::post('/physical-orders/{orderId}/dispatch', [\App\Http\Controllers\Fulfilment\OwnBrandsController::class, 'dispatchOrder']);
+
     Route::post('/listings/{id}/review', [\App\Http\Controllers\Admin\AdminController::class, 'reviewListing'])->name('admin.listings.review');
     Route::post('/posts/{id}/publish', [\App\Http\Controllers\Admin\AdminController::class, 'publishPost'])->name('admin.posts.publish');
 });
