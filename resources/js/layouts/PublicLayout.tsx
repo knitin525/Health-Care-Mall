@@ -1,5 +1,5 @@
-import { Link, usePage } from '@inertiajs/react';
-import { Menu, X } from 'lucide-react';
+import { Link, useForm, usePage } from '@inertiajs/react';
+import { Mail, MapPin, Menu, ShieldCheck, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import BrandLogo from '@/components/BrandLogo';
 
@@ -15,6 +15,11 @@ interface SharedProps {
 export default function PublicLayout({ children }: { children: ReactNode }) {
     const { auth, flash } = usePage<SharedProps>().props;
     const [mobileOpen, setMobileOpen] = useState(false);
+    const newsletterForm = useForm({
+        type: 'newsletter',
+        email: '',
+        consent_given: false,
+    });
 
     const appHref = auth.user
         ? auth.user.is_platform_admin
@@ -101,46 +106,122 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
 
             <main className="flex-1">{children}</main>
 
-            <footer className="bg-[#0B231D] text-slate-200 mt-16 border-t border-emerald-950">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
-                    <div className="md:col-span-4 space-y-4">
-                        <BrandLogo href="/" variant="dark" />
-                        <p className="text-base text-slate-300 leading-relaxed max-w-sm">
-                            The digital operating system for Indian pharmaceutical businesses. Founded by Mr. Nishant Sharma to bring operational clarity and accessible healthcare knowledge.
-                        </p>
-                    </div>
-                    <div className="md:col-span-3">
-                        <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Platform</h4>
-                        <ul className="space-y-3 text-base text-slate-300">
-                            <li><Link href="/solutions/pharma" className="hover:text-[#34D399] transition">HCM Automation</Link></li>
-                            <li><Link href="/marketplace" className="hover:text-[#34D399] transition">HCM Marketplace</Link></li>
-                            <li><Link href="/directory" className="hover:text-[#34D399] transition">HCM Connect</Link></li>
-                            <li><Link href="/pricing" className="hover:text-[#34D399] transition">Pricing</Link></li>
-                        </ul>
-                    </div>
-                    <div className="md:col-span-3">
-                        <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Resources</h4>
-                        <ul className="space-y-3 text-base text-slate-300">
-                            <li><Link href="/resources" className="hover:text-[#34D399] transition">All Articles</Link></li>
-                            <li><Link href="/resources?category=medicines" className="hover:text-[#34D399] transition">Medicines</Link></li>
-                            <li><Link href="/resources?category=wellness" className="hover:text-[#34D399] transition">Wellness</Link></li>
-                            <li><Link href="/about" className="hover:text-[#34D399] transition">About Founder</Link></li>
-                        </ul>
-                    </div>
-                    <div className="md:col-span-2">
-                        <h4 className="font-bold text-white mb-4 text-sm uppercase tracking-wider">Trust &amp; Legal</h4>
-                        <ul className="space-y-3 text-base text-slate-300">
-                            <li><Link href="/contact" className="hover:text-[#34D399] transition">Contact &amp; Demo</Link></li>
-                            <li><Link href="/privacy" className="hover:text-[#34D399] transition">Privacy &amp; DPDP</Link></li>
-                            <li><Link href="/terms" className="hover:text-[#34D399] transition">Terms &amp; Refunds</Link></li>
-                        </ul>
+            <footer className="bg-[#08201A] text-slate-200 mt-16 border-t border-emerald-900/60">
+                {/* Top Newsletter / Updates Bar */}
+                <div className="border-b border-white/10 bg-[#0B2922]">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div className="space-y-1">
+                            <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                                Healthcare &amp; Pharma Insights, Delivered
+                            </h3>
+                            <p className="text-sm text-emerald-100/80">
+                                Opt-in updates on field-force operations, OTC buying guides, and platform releases.
+                            </p>
+                        </div>
+                        <form
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                newsletterForm.post('/leads', {
+                                    preserveScroll: true,
+                                    onSuccess: () => newsletterForm.reset('email', 'consent_given'),
+                                });
+                            }}
+                            className="flex flex-col gap-2 w-full lg:w-auto lg:min-w-[420px]"
+                        >
+                            <div className="flex gap-2">
+                                <input
+                                    type="email"
+                                    value={newsletterForm.data.email}
+                                    onChange={(e) => newsletterForm.setData('email', e.target.value)}
+                                    placeholder="Enter your work or personal email"
+                                    className="flex-1 rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder:text-slate-300 focus:bg-white/15 focus:border-[#34D399] outline-none"
+                                    required
+                                />
+                                <button
+                                    type="submit"
+                                    disabled={newsletterForm.processing}
+                                    className="px-5 py-2.5 rounded-xl bg-[#0F8B6D] hover:bg-[#10A37F] text-white text-sm font-semibold transition shrink-0"
+                                >
+                                    {newsletterForm.processing ? 'Saving...' : 'Subscribe'}
+                                </button>
+                            </div>
+                            <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                                <input
+                                    type="checkbox"
+                                    checked={newsletterForm.data.consent_given}
+                                    onChange={(e) => newsletterForm.setData('consent_given', e.target.checked)}
+                                    required
+                                />
+                                <span>I consent to receive HealthcareMall.in email updates (unsubscribe anytime).</span>
+                            </label>
+                        </form>
                     </div>
                 </div>
-                <div className="border-t border-white/10 bg-[#071814]">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between gap-4 text-sm text-slate-300">
-                        <p className="font-medium">&copy; {new Date().getFullYear()} HealthcareMall.in. All rights reserved.</p>
-                        <p className="max-w-2xl text-slate-400">
-                            <strong className="text-slate-200">Disclaimer:</strong> Educational resources are for awareness only and not medical advice. HCM Automation &amp; Connect do not process prescriptions or medicine sales.
+
+                {/* Main Footer Columns */}
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+                    <div className="lg:col-span-4 space-y-4">
+                        <BrandLogo href="/" variant="dark" />
+                        <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-sm">
+                            India&apos;s healthcare business and commerce ecosystem—combining pharmaceutical awareness, field-force SaaS, digital assets, and curated wellness discovery.
+                        </p>
+                        <div className="pt-2 space-y-2 text-sm text-slate-300">
+                            <div className="flex items-center gap-2">
+                                <MapPin className="w-4 h-4 text-[#34D399] shrink-0" />
+                                <span>New Delhi, India</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <Mail className="w-4 h-4 text-[#34D399] shrink-0" />
+                                <a href="mailto:info@healthcaremall.com" className="hover:text-[#34D399] transition">
+                                    info@healthcaremall.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="lg:col-span-3">
+                        <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-widest">Ecosystem</h4>
+                        <ul className="space-y-3 text-sm sm:text-base text-slate-300">
+                            <li><Link href="/health-store" className="hover:text-[#34D399] transition">Health Store (Affiliate)</Link></li>
+                            <li><Link href="/our-brands" className="hover:text-[#34D399] transition">HCM Own Brands</Link></li>
+                            <li><Link href="/solutions/pharma" className="hover:text-[#34D399] transition">HCM Automation SaaS</Link></li>
+                            <li><Link href="/marketplace" className="hover:text-[#34D399] transition">Digital Marketplace</Link></li>
+                            <li><Link href="/directory" className="hover:text-[#34D399] transition">HCM Connect Directory</Link></li>
+                        </ul>
+                    </div>
+
+                    <div className="lg:col-span-2">
+                        <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-widest">Company</h4>
+                        <ul className="space-y-3 text-sm sm:text-base text-slate-300">
+                            <li><Link href="/about" className="hover:text-[#34D399] transition">About Founder</Link></li>
+                            <li><Link href="/resources" className="hover:text-[#34D399] transition">HCM Resources</Link></li>
+                            <li><Link href="/pricing" className="hover:text-[#34D399] transition">Pricing Plans</Link></li>
+                            <li><Link href="/contact" className="hover:text-[#34D399] transition">Book a Demo</Link></li>
+                        </ul>
+                    </div>
+
+                    <div className="lg:col-span-3 space-y-4">
+                        <h4 className="font-bold text-white mb-4 text-xs uppercase tracking-widest">Trust &amp; Governance</h4>
+                        <ul className="space-y-3 text-sm sm:text-base text-slate-300">
+                            <li><Link href="/privacy" className="hover:text-[#34D399] transition">Privacy &amp; DPDP Notice</Link></li>
+                            <li><Link href="/terms" className="hover:text-[#34D399] transition">Terms &amp; Refund Policy</Link></li>
+                            <li><Link href="/account" className="hover:text-[#34D399] transition">Account &amp; Data Requests</Link></li>
+                        </ul>
+                        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-emerald-200">
+                            <ShieldCheck className="w-4 h-4 text-[#34D399] shrink-0" />
+                            <span>No Prescription / Medicine Sales</span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Bottom Legal Bar */}
+                <div className="border-t border-white/10 bg-[#051410]">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+                        <p className="font-medium text-slate-300">
+                            &copy; {new Date().getFullYear()} HealthcareMall.in · Founded by Mr. Nishant Sharma.
+                        </p>
+                        <p className="max-w-2xl leading-relaxed">
+                            <strong className="text-slate-200">Disclaimer:</strong> Educational resources are for awareness only and not medical advice. As an Amazon Associate I earn from qualifying purchases.
                         </p>
                     </div>
                 </div>
