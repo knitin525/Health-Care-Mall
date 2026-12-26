@@ -83,7 +83,7 @@ export default function Home({
 
             {/* Deep Forest Green Mall Hero Banner matching referral image */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10">
-                <div className="rounded-3xl bg-gradient-to-br from-[#0B4F3E] via-[#0D5B47] to-[#083B2E] text-white p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-10 items-center shadow-sm">
+                <div className="rounded-xl bg-gradient-to-br from-[#0B4F3E] via-[#0D5B47] to-[#083B2E] text-white p-8 sm:p-12 lg:p-14 grid lg:grid-cols-12 gap-10 items-center shadow-sm">
                     <div className="lg:col-span-7 space-y-6">
                         <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-semibold tracking-wider uppercase">
                             India&apos;s Healthcare Mall &amp; B2B Ecosystem
@@ -207,11 +207,11 @@ export default function Home({
                         </Link>
                     </div>
 
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        {featuredOffers.slice(0, 8).map((offer) => (
-                            <div key={offer.id} className="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between hover:border-[#0F8B6D] hover:shadow-sm transition">
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {featuredOffers.slice(0, 12).map((offer) => (
+                            <div key={offer.id} className="bg-white rounded-lg border border-slate-200/90 p-5 flex flex-col justify-between hover:border-[#0F8B6D] hover:shadow-sm transition">
                                 <div>
-                                    <div className="h-36 rounded-xl bg-gradient-to-br from-[#F7FAF9] to-[#E8F6F2] border border-slate-100 flex flex-col items-center justify-center p-4 mb-4 relative">
+                                    <div className="h-36 rounded-md bg-gradient-to-br from-[#F7FAF9] to-[#E8F6F2] border border-slate-100 flex flex-col items-center justify-center p-4 mb-4 relative">
                                         <span className="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">
                                             Partner Pick
                                         </span>
@@ -227,7 +227,7 @@ export default function Home({
                                         href={`/go/offer/${offer.slug}`}
                                         target="_blank"
                                         rel="sponsored noopener noreferrer"
-                                        className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-[#0F8B6D] text-[#0F8B6D] hover:bg-[#0F8B6D] hover:text-white text-xs font-semibold transition"
+                                        className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-md border border-[#0F8B6D] text-[#0F8B6D] hover:bg-[#0F8B6D] hover:text-white text-xs font-semibold transition"
                                     >
                                         View on {offer.provider.name} <ExternalLink className="w-3.5 h-3.5" />
                                     </a>
@@ -235,12 +235,21 @@ export default function Home({
                             </div>
                         ))}
                     </div>
+
+                    <div className="pt-4 text-center">
+                        <Link
+                            href="/health-store"
+                            className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-[#0F8B6D] hover:bg-[#0B6E56] text-white font-semibold text-sm sm:text-base shadow-xs transition"
+                        >
+                            More Products <ArrowRight className="w-4 h-4" />
+                        </Link>
+                    </div>
                 </section>
             )}
 
             {/* 2-Column Promo Split Banners matching referral middle */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid md:grid-cols-2 gap-6">
-                <div className="rounded-3xl bg-[#E8F6F2] border border-[#0F8B6D]/15 p-8 flex flex-col justify-between space-y-4">
+                <div className="rounded-lg bg-[#E8F6F2] border border-[#0F8B6D]/15 p-8 flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#0F8B6D]">For Pharma Companies</span>
                         <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#0D2B24]">
@@ -257,7 +266,7 @@ export default function Home({
                     </div>
                 </div>
 
-                <div className="rounded-3xl bg-white border border-slate-200 p-8 flex flex-col justify-between space-y-4">
+                <div className="rounded-lg bg-white border border-slate-200 p-8 flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
                         <span className="text-xs font-bold uppercase tracking-wider text-[#0F8B6D]">Digital Templates</span>
                         <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#0D2B24]">
@@ -299,7 +308,7 @@ export default function Home({
                         <Link
                             key={item.title}
                             href={item.href}
-                            className="bg-white rounded-2xl border border-slate-200/90 p-6 hover:border-[#0F8B6D] hover:shadow-sm transition group"
+                            className="bg-white rounded-lg border border-slate-200/90 p-6 hover:border-[#0F8B6D] hover:shadow-sm transition group"
                         >
                             <span className="w-11 h-11 rounded-xl bg-[#E8F6F2] text-[#0F8B6D] flex items-center justify-center mb-4 group-hover:bg-[#0F8B6D] group-hover:text-white transition">
                                 <item.icon className="w-5 h-5" />
@@ -328,7 +337,7 @@ export default function Home({
                             <Link
                                 key={p.id}
                                 href={`/products/${p.slug}`}
-                                className="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between hover:border-[#0F8B6D] transition"
+                                className="bg-white rounded-lg border border-slate-200/90 p-5 flex flex-col justify-between hover:border-[#0F8B6D] transition"
                             >
                                 <div>
                                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#E8F6F2] text-[#0F8B6D]">
@@ -358,7 +367,7 @@ export default function Home({
                     </div>
                     <div className="grid md:grid-cols-3 gap-5">
                         {featuredPosts.map((post) => (
-                            <article key={post.id} className="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between">
+                            <article key={post.id} className="bg-white rounded-lg border border-slate-200/90 p-5 flex flex-col justify-between">
                                 <div>
                                     <span className="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E8F6F2] text-[#0F8B6D] mb-2.5">
                                         {post.category_name ?? 'Resources'}

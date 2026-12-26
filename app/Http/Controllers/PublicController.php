@@ -31,7 +31,7 @@ class PublicController extends Controller
                 ->where('status', 'approved')
                 ->whereHas('provider', fn ($q) => $q->where('is_enabled', true))
                 ->orderBy('id')
-                ->limit(8)
+                ->limit(12)
                 ->get()
             : collect();
 
