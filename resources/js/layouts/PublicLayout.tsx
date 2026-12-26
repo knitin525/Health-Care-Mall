@@ -14,7 +14,19 @@ interface SharedProps {
 
 export default function PublicLayout({ children }: { children: ReactNode }) {
     const { auth, flash } = usePage<SharedProps>().props;
+    const { url } = usePage();
     const [mobileOpen, setMobileOpen] = useState(false);
+
+    const navItems = [
+        { label: 'Health Store', href: '/health-store', prefixes: ['/health-store', '/offers'] },
+        { label: 'Our Brands', href: '/our-brands', prefixes: ['/our-brands', '/shop'] },
+        { label: 'Solutions', href: '/solutions/pharma', prefixes: ['/solutions'] },
+        { label: 'Digital', href: '/marketplace', prefixes: ['/marketplace', '/products'] },
+        { label: 'Directory', href: '/directory', prefixes: ['/directory', '/companies'] },
+        { label: 'Resources', href: '/resources', prefixes: ['/resources'] },
+        { label: 'Pricing', href: '/pricing', prefixes: ['/pricing'] },
+    ];
+    const isActive = (prefixes: string[]) => prefixes.some((p) => url.split('?')[0].startsWith(p));
     const newsletterForm = useForm({
         type: 'newsletter',
         email: '',
@@ -38,14 +50,23 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between gap-6">
                     <BrandLogo href="/" />
 
-                    <nav className="hidden md:flex items-center gap-6 text-[16px] font-semibold text-slate-700">
-                        <Link href="/health-store" className="hover:text-[#0F8B6D] transition">Health Store</Link>
-                        <Link href="/our-brands" className="hover:text-[#0F8B6D] transition">Our Brands</Link>
-                        <Link href="/solutions/pharma" className="hover:text-[#0F8B6D] transition">Solutions</Link>
-                        <Link href="/marketplace" className="hover:text-[#0F8B6D] transition">Digital</Link>
-                        <Link href="/directory" className="hover:text-[#0F8B6D] transition">Directory</Link>
-                        <Link href="/resources" className="hover:text-[#0F8B6D] transition">Resources</Link>
-                        <Link href="/pricing" className="hover:text-[#0F8B6D] transition">Pricing</Link>
+                    <nav className="hidden md:flex items-center gap-6 text-[16px] font-semibold">
+                        {navItems.map((item) => {
+                            const active = isActive(item.prefixes);
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className={`py-1 border-b-2 transition ${
+                                        active
+                                            ? 'text-[#0F8B6D] border-[#0F8B6D]'
+                                            : 'text-slate-700 border-transparent hover:text-[#0F8B6D]'
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
                     </nav>
 
                     <div className="hidden md:flex items-center gap-4">
@@ -74,13 +95,21 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
                 </div>
 
                 {mobileOpen && (
-                    <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3 text-sm font-medium">
-                        <Link href="/solutions/pharma" className="block py-1">Solutions</Link>
-                        <Link href="/marketplace" className="block py-1">Marketplace</Link>
-                        <Link href="/directory" className="block py-1">Directory</Link>
-                        <Link href="/resources" className="block py-1">Resources</Link>
-                        <Link href="/pricing" className="block py-1">Pricing</Link>
-                        <Link href="/about" className="block py-1">About</Link>
+                    <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 text-sm font-semibold">
+                        {navItems.map((item) => {
+                            const active = isActive(item.prefixes);
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className={`block py-1.5 px-2 rounded-lg ${
+                                        active ? 'text-[#0F8B6D] bg-[#E8F6F2]' : 'text-slate-700'
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
                         <div className="pt-2 flex gap-2">
                             <Link href={appHref} className="flex-1 py-2 text-center rounded-lg border border-slate-300 font-semibold">
                                 {auth.user ? 'Workspace' : 'Sign In'}
