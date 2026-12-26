@@ -1,6 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { ExternalLink, Search, ShieldAlert, ShoppingBag } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import PublicLayout from '@/layouts/PublicLayout';
 
 interface Offer {
@@ -27,6 +27,13 @@ export default function HealthStore({
     filters: { category: string; q?: string };
 }) {
     const [q, setQ] = useState(filters.q ?? '');
+    const [visibleCount, setVisibleCount] = useState(9);
+
+    useEffect(() => {
+        setVisibleCount(9);
+    }, [filters.category, filters.q]);
+
+    const visibleOffers = offers.slice(0, visibleCount);
 
     return (
         <PublicLayout>
@@ -107,7 +114,7 @@ export default function HealthStore({
                                 <div className="col-span-full bg-white rounded-lg border border-slate-200 p-10 text-center text-sm text-slate-500">
                                     No OTC products match your filter.
                                 </div>
-                            ) : offers.map((offer) => (
+                            ) : visibleOffers.map((offer) => (
                                 <div key={offer.id} className="bg-white rounded-lg border border-slate-200 p-5 flex flex-col justify-between hover:border-[#0F8B6D] hover:shadow-sm transition">
                                     <div>
                                         <div className="aspect-square w-full rounded-md bg-gradient-to-br from-[#F7FAF9] to-[#E8F6F2] border border-slate-100 flex flex-col items-center justify-center p-4 mb-4 relative">
@@ -135,6 +142,18 @@ export default function HealthStore({
                                 </div>
                             ))}
                         </div>
+
+                        {visibleCount < offers.length && (
+                            <div className="pt-4 text-center">
+                                <button
+                                    type="button"
+                                    onClick={() => setVisibleCount((prev) => prev + 9)}
+                                    className="px-7 py-3 rounded-lg bg-[#0F8B6D] hover:bg-[#0B6E56] text-white font-semibold text-sm shadow-xs transition"
+                                >
+                                    Show More ({Math.min(9, offers.length - visibleCount)} more)
+                                </button>
+                            </div>
+                        )}
                     </>
                 )}
             </section>
