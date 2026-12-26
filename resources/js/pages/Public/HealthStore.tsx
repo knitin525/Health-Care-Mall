@@ -110,7 +110,7 @@ export default function HealthStore({
                             ) : offers.map((offer) => (
                                 <div key={offer.id} className="bg-white rounded-lg border border-slate-200 p-5 flex flex-col justify-between hover:border-[#0F8B6D] hover:shadow-sm transition">
                                     <div>
-                                        <div className="h-36 rounded-md bg-gradient-to-br from-[#F7FAF9] to-[#E8F6F2] border border-slate-100 flex flex-col items-center justify-center p-4 mb-4 relative">
+                                        <div className="aspect-square w-full rounded-md bg-gradient-to-br from-[#F7FAF9] to-[#E8F6F2] border border-slate-100 flex flex-col items-center justify-center p-4 mb-4 relative">
                                             <span className="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">
                                                 OTC Guide
                                             </span>

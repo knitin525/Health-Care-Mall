@@ -101,9 +101,9 @@ export default function Marketplace({
                                 No published products match your filter.
                             </div>
                         ) : products.map((p) => (
-                            <div key={p.id} className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-[#0F8B6D] transition">
+                            <div key={p.id} className="bg-white rounded-lg border border-slate-200 p-5 flex flex-col justify-between hover:border-[#0F8B6D] transition">
                                 <div>
-                                    <div className="h-28 rounded-xl bg-gradient-to-br from-[#E8F6F2] to-[#F7FAF9] border border-slate-100 flex items-center justify-between px-4 mb-4">
+                                    <div className="aspect-square w-full rounded-md bg-gradient-to-br from-[#E8F6F2] to-[#F7FAF9] border border-slate-100 flex items-center justify-between p-4 mb-4">
                                         <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F8B6D]">{p.category}</span>
                                         <span className="text-[11px] font-mono text-slate-500">v{p.version_label}</span>
                                     </div>
