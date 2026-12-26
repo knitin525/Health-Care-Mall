@@ -30,6 +30,7 @@ class PublicController extends Controller
             ? \App\Domain\Affiliate\Models\AffiliateOffer::with('provider:id,name,disclosure_text,is_enabled')
                 ->where('status', 'approved')
                 ->whereHas('provider', fn ($q) => $q->where('is_enabled', true))
+                ->orderByRaw('image_url IS NULL ASC')
                 ->orderBy('id')
                 ->limit(12)
                 ->get()

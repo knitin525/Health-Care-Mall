@@ -25,6 +25,7 @@ class HealthStoreController extends Controller
                 ->whereHas('provider', fn ($query) => $query->where('is_enabled', true))
                 ->when($category !== '', fn ($query) => $query->where('category', $category))
                 ->when($q !== '', fn ($query) => $query->where('title', 'like', "%{$q}%"))
+                ->orderByRaw('image_url IS NULL ASC')
                 ->orderBy('id')
                 ->get()
             : collect();

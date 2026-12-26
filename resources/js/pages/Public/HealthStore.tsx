@@ -9,6 +9,7 @@ interface Offer {
     category: string;
     title: string;
     editorial_summary: string;
+    image_url?: string | null;
     provider: {
         name: string;
         disclosure_text: string;
@@ -117,14 +118,22 @@ export default function HealthStore({
                             ) : visibleOffers.map((offer) => (
                                 <div key={offer.id} className="bg-white rounded-lg border border-slate-200 p-5 flex flex-col justify-between hover:border-[#0F8B6D] hover:shadow-sm transition">
                                     <div>
-                                        <div className="aspect-square w-full rounded-md bg-gradient-to-br from-[#F7FAF9] to-[#E8F6F2] border border-slate-100 flex flex-col items-center justify-center p-4 mb-4 relative">
+                                        <Link href={`/offers/${offer.slug}`} className={`aspect-square w-full rounded-md border border-slate-100 flex flex-col items-center justify-center p-4 mb-4 relative ${offer.image_url ? 'bg-white' : 'bg-gradient-to-br from-[#F7FAF9] to-[#E8F6F2]'}`}>
                                             <span className="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">
                                                 OTC Guide
                                             </span>
-                                            <ShoppingBag className="w-10 h-10 text-[#0F8B6D] mb-1.5" />
-                                            <span className="text-[11px] font-semibold text-[#0F8B6D]">{offer.category}</span>
-                                        </div>
-                                        <h3 className="font-display font-bold text-lg text-[#0D2B24] mb-2">{offer.title}</h3>
+                                            {offer.image_url ? (
+                                                <img src={offer.image_url} alt={offer.title} className="w-full h-full object-contain" />
+                                            ) : (
+                                                <>
+                                                    <ShoppingBag className="w-10 h-10 text-[#0F8B6D] mb-1.5" />
+                                                    <span className="text-[11px] font-semibold text-[#0F8B6D]">{offer.category}</span>
+                                                </>
+                                            )}
+                                        </Link>
+                                        <h3 className="font-display font-bold text-lg text-[#0D2B24] mb-2">
+                                            <Link href={`/offers/${offer.slug}`} className="hover:text-[#0F8B6D]">{offer.title}</Link>
+                                        </h3>
                                         <p className="text-xs text-slate-600 line-clamp-3">{offer.editorial_summary}</p>
                                     </div>
                                     <div className="mt-5 pt-4 border-t border-slate-100 space-y-2.5">
