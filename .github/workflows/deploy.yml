@@ -1,0 +1,110 @@
+name: Deploy to Hostinger (Shared)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.5
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, xml, curl, zip, pdo, pdo_sqlite, pdo_mysql, bcmath, intl, fileinfo
+          coverage: none
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Composer production dependencies
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-scripts
+
+      - name: Install npm dependencies and build Vite assets
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+
+      - name: Validate Laravel syntax & routes metadata
+        run: |
+          test -f public/build/manifest.json
+          find app routes config bootstrap -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Verify required Hostinger secrets
+        env:
+          HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          DEPLOY_PATH: ${{ secrets.HOSTINGER_DEPLOY_PATH }}
+        run: |
+          missing=0
+          for var in HOST USER KEY DEPLOY_PATH; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing GitHub secret for $var (configure HOSTINGER_SSH_HOST, HOSTINGER_SSH_USER, HOSTINGER_SSH_KEY, HOSTINGER_DEPLOY_PATH)."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Deploy files to Hostinger via SSH/rsync
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT || '65002' }}
+          SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          DEPLOY_PATH: ${{ secrets.HOSTINGER_DEPLOY_PATH }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/hostinger_deploy
+          chmod 600 ~/.ssh/hostinger_deploy
+
+          # Exclude live server files so .env, DB, uploads, and logs are never overwritten
+          rsync -az --human-readable \
+            -e "ssh -i ~/.ssh/hostinger_deploy -p ${SSH_PORT} -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30" \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='node_modules/' \
+            --exclude='tests/' \
+            --exclude='docs/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='database/*.sqlite' \
+            --exclude='database/*.sqlite-*' \
+            --exclude='storage/logs/*' \
+            --exclude='storage/framework/cache/*' \
+            --exclude='storage/framework/sessions/*' \
+            --exclude='storage/framework/views/*' \
+            --exclude='storage/app/private/*' \
+            --exclude='storage/app/public/*' \
+            --exclude='desktop.ini' \
+            --exclude='phpunit.xml' \
+            ./ "${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/"
+
+          ssh -i ~/.ssh/hostinger_deploy -p "${SSH_PORT}" -o StrictHostKeyChecking=accept-new "${SSH_USER}@${SSH_HOST}" "
+            set -e
+            cd '${DEPLOY_PATH}'
+            mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+            chmod -R ug+rwX storage bootstrap/cache
+            php artisan package:discover --ansi
+            php artisan migrate --force
+            php artisan config:clear
+            php artisan route:clear
+            php artisan view:clear
+            php artisan optimize
+          "
+
+          rm -f ~/.ssh/hostinger_deploy
